@@ -1,0 +1,128 @@
+.movie-details {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.details-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.back-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: 2px solid white;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background-color: white;
+  color: #2c3e50;
+}
+
+.details-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.details-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+.movie-poster-large img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.movie-info-detailed {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.movie-rating-large {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.5rem;
+}
+
+.rating-stars {
+  color: #f39c12;
+  font-size: 2rem;
+}
+
+.movie-description-full h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.movie-description-full p {
+  line-height: 1.6;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.movie-trailer h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.trailer-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+}
+
+.trailer-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.movie-not-found {
+  text-align: center;
+  padding: 4rem;
+  color: #7f8c8d;
+}
+
+.movie-not-found h2 {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .details-content {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  
+  .details-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .details-header h1 {
+    font-size: 1.5rem;
+  }
+}

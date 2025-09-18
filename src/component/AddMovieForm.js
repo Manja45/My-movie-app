@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import './AddMovieForm';
+import '../Addmovieform.css';
 
 const AddMovieForm = ({ onAddMovie }) => {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
     posterURL: '',
-    rating: ''
+    rating: '',
+    trailerLink: ''
   });
 
   const handleSubmit = (e) => {
@@ -21,65 +22,80 @@ const AddMovieForm = ({ onAddMovie }) => {
         title: '',
         description: '',
         posterURL: '',
-        rating: ''
+        rating: '',
+        trailerLink: ''
       });
     }
   };
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   return (
-    <form className="add-movie-form" onSubmit={handleSubmit}>
-      <h3>Add New Movie</h3>
-      <div className="form-group">
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="Movie Title"
-          required
-        />
-      </div>
-      <div className="form-group">
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-          placeholder="Description"
-          rows="3"
-        />
-      </div>
-      <div className="form-group">
-        <input
-          type="url"
-          name="posterURL"
-          value={formData.posterURL}
-          onChange={handleChange}
-          placeholder="Poster URL"
-          required
-        />
-      </div>
-      <div className="form-group">
-        <input
-          type="number"
-          name="rating"
-          value={formData.rating}
-          onChange={handleChange}
-          placeholder="Rating (0-10)"
-          min="0"
-          max="10"
-          step="0.1"
-          required
-        />
-      </div>
-      <button type="submit" className="add-btn">Add Movie</button>
-    </form>
+    <div className="add-movie-form">
+      <h2>Add New Movie</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label>Title:</label>
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleInputChange}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Description:</label>
+          <textarea
+            name="description"
+            value={formData.description}
+            onChange={handleInputChange}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Poster URL:</label>
+          <input
+            type="url"
+            name="posterURL"
+            value={formData.posterURL}
+            onChange={handleInputChange}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Trailer Embed URL:</label>
+          <input
+            type="url"
+            name="trailerLink"
+            value={formData.trailerLink}
+            onChange={handleInputChange}
+            placeholder="https://www.youtube.com/embed/..."
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Rating (0-10):</label>
+          <input
+            type="number"
+            name="rating"
+            min="0"
+            max="10"
+            step="0.1"
+            value={formData.rating}
+            onChange={handleInputChange}
+            required
+          />
+        </div>
+        <button type="submit">Add Movie</button>
+      </form>
+    </div>
   );
 };
 

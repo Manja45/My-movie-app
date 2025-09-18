@@ -1,28 +1,30 @@
 import React from 'react';
-import './MovieCard';
+import { Link } from 'react-router-dom';
+import '../MovieCard.css';
+
 
 const MovieCard = ({ movie, onDelete }) => {
-  const { title, description, posterURL, rating } = movie;
-
   return (
     <div className="movie-card">
-      <img src={posterURL} alt={title} className="movie-poster" />
-      <div className="movie-content">
-        <h3 className="movie-title">{title}</h3>
-        <p className="movie-description">{description}</p>
-        <div className="movie-rating">
-          <span className="rating-label">Rating: </span>
-          <span className="rating-value">{rating}/10</span>
+      <Link to={`/movie/${movie.id}`} className="movie-link">
+        <div className="movie-poster">
+          <img src={movie.posterURL} alt={movie.title} />
         </div>
-        {onDelete && (
-          <button 
-            className="delete-btn"
-            onClick={() => onDelete(movie.id)}
-          >
-            Delete
-          </button>
-        )}
-      </div>
+        <div className="movie-info">
+          <h3 className="movie-title">{movie.title}</h3>
+          <p className="movie-description">{movie.description.substring(0, 100)}...</p>
+          <div className="movie-rating">
+            <span className="rating-stars">{"★".repeat(Math.round(movie.rating))}</span>
+            <span className="rating-value">({movie.rating}/10)</span>
+          </div>
+        </div>
+      </Link>
+      <button 
+        className="delete-btn"
+        onClick={() => onDelete(movie.id)}
+      >
+        Delete
+      </button>
     </div>
   );
 };
